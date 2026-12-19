@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanchan Inn — Hotel & Resort | Website & Operations Platform</title>
+  <meta name="description" content="Kanchan Inn Hotel & Resort: considered stays, weddings, banquets, conferences and a unified staff operations portal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Root Container (switches seamlessly between Guest Website & Staff Portal) -->
+  <div id="app"></div>
+
+  <!-- Mobile Guest Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <a href="#/" class="brand-mark brand-mark--light" onclick="closeMobileDrawer()">
+        <span class="brand-monogram">K</span>
+        <span class="brand-text">
+          <span class="brand-name">Kanchan Inn</span>
+          <span class="brand-sub">Hotel &amp; Resort</span>
+        </span>
+      </a>
+      <button type="button" class="modal-close" style="color:#fff;border-color:rgba(255,255,255,.28);" onclick="closeMobileDrawer()" aria-label="Close navigation menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+      <a href="#/" class="mobile-drawer-link" onclick="closeMobileDrawer()">Home <i data-lucide="arrow-up-right"></i></a>
+      <a href="#/rooms" class="mobile-drawer-link" onclick="closeMobileDrawer()">The Stay <i data-lucide="arrow-up-right"></i></a>
+      <a href="#/weddings" class="mobile-drawer-link" onclick="closeMobileDrawer()">Celebrations <i data-lucide="arrow-up-right"></i></a>
+      <a href="#/venues" class="mobile-drawer-link" onclick="closeMobileDrawer()">Meetings &amp; Events <i data-lucide="arrow-up-right"></i></a>
+      <a href="#/facilities" class="mobile-drawer-link" onclick="closeMobileDrawer()">Experiences <i data-lucide="arrow-up-right"></i></a>
+      <a href="#/contact" class="mobile-drawer-link" onclick="closeMobileDrawer()">Contact <i data-lucide="arrow-up-right"></i></a>
+      <a href="#/reservation-status" class="mobile-drawer-link" onclick="closeMobileDrawer()">Reservation Status <i data-lucide="arrow-up-right"></i></a>
+      <a href="#/pay" class="mobile-drawer-link" onclick="closeMobileDrawer()">Complete Payment <i data-lucide="arrow-up-right"></i></a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <a href="#/book" class="btn btn--gold" onclick="closeMobileDrawer()">Reserve Your Stay <i data-lucide="arrow-up-right"></i></a>
+      <a href="#/staff-login" class="btn btn--outline-light" onclick="closeMobileDrawer()">Staff Management Portal <i data-lucide="lock"></i></a>
+    </div>
+  </div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog"></div>
+  </div>
+
+  <!-- First-Visit Analytics Cookie Consent Banner (NFR-07) -->
+  <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie preferences">
+    <p>
+      <strong style="color:var(--gold-300);">Your privacy matters.</strong>
+      Essential storage keeps booking flows working. Analytics (GA4) loads only with your consent—no personal data is ever sent.
+    </p>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button type="button" class="btn btn--outline-light btn--sm" onclick="handleCookieChoice(false)">Decline</button>
+      <button type="button" class="btn btn--gold btn--sm" onclick="handleCookieChoice(true)">Accept Analytics</button>
+    </div>
+  </div>
+
+  <!-- Design Review Switcher Pill -->
+  <div class="design-switcher" id="design-switcher" aria-label="Quick view switcher">
+    <button type="button" id="sw-guest" onclick="switchSurface('guest')">Guest Site</button>
+    <button type="button" id="sw-portal" onclick="switchSurface('portal')">Staff Portal</button>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
